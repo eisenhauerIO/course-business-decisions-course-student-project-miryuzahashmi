@@ -1,10 +1,48 @@
-[![Run Notebook](https://github.com/eisenhauerIO/projects-businss-decisions/actions/workflows/run-notebook.yml/badge.svg)](https://github.com/eisenhauerIO/projects-businss-decisions/actions/workflows/run-notebook.yml)
+[![Run Notebook](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/run-notebook.yml/badge.svg)](https://github.com/YOUR-USERNAME/YOUR-REPO/actions/workflows/run-notebook.yml)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-## Project Example
+# Replication of Athey and Wager (2019)
 
-The notebook project.ipynb contains an example project by [Annica Gehlen](https://github.com/amageh) from the 2019 iteration of the [OSE data science](https://github.com/OpenSourceEconomics/ose-course-data-science) class at Bonn University. It replicates the results from the following paper:
+This project replicates the main results of:
 
-* Lindo, J. M., Sanders, N. J., & Oreopoulos, P. (2010). [Ability, Gender, and Performance Standards: Evidence from Academic Probation](https://www.aeaweb.org/articles?id=10.1257/app.2.2.95). *American Economic Journal: Applied Economics*, 2(2), 95-117.
+* Athey, S., & Wager, S. (2019). [Estimating Treatment Effects with Causal Forests: An Application](https://arxiv.org/abs/1902.07409). *Observational Studies*, 5(2), 37–51. https://doi.org/10.1353/obs.2019.0001
 
-Lindo et al. (2010) examine the effects of academic probation on student outcomes using a regression discontinuity design. The analysis is based on data from a large Canadian university and evaluates whether academic probation is successful in improving the performance of low scoring students. Consistent with a model of performance standards, the authors find that being placed on probation in the first year of university induces some students to drop out of school while it improves the grades of students who continue their studies. In a more general sense, academic probation can offer insights into how agents respond to negative incentives and the threat of punishment in a real-world context.
+The paper uses causal forests to estimate the effect of a growth-mindset intervention on student achievement, and asks whether that effect differs across students and schools. The notebook `project.ipynb` reproduces the core results, assesses the analysis, and extends it. It is framed by Athey and Imbens (2019), "Machine Learning Methods That Economists Should Know About."
+
+## Data
+
+`data/synthetic_data.csv` comes from the authors' replication files in the [grf repository](https://github.com/grf-labs/grf/tree/master/experiments/acic18). It is simulated from a model fit to the National Study of Learning Mindsets (Yeager et al., 2019) and has 10,391 students in 76 schools.
+
+The workshop organizers ask that the data be used only to evaluate methods for estimating treatment effects, not to study relationships among the covariates.
+
+## How to run
+
+```bash
+conda env create -f environment.yml
+conda activate athey-wager-replication
+jupyter lab project.ipynb
+```
+
+To run the tests and the notebook the same way GitHub Actions does (the notebook takes about 8 minutes):
+
+```bash
+pytest tests
+pytest --nbmake project.ipynb
+```
+
+## Use of AI tools
+
+> **DRAFT — edit before submitting.** This section must describe your own process; check each line against what you actually did.
+
+An AI assistant (Claude) was used throughout this project. It:
+
+* wrote most of the code in `auxiliary/` and `tests/`, including `ClusterForest`, a Python version of `grf`'s school-clustered causal forest built on `econml`;
+* drafted the notebook text for Sections 2 to 8;
+* looked up the paper's results, the true effect function (Carvalho et al., 2019) and the bibliographic details in the references.
+
+What was checked, and how:
+
+* Every number quoted in the notebook text was compared with the notebook's own printed output.
+* The forest code was tested on simulated data with a known effect, and 53 unit tests check data loading, sampling, out-of-bag predictions, standard errors and test formulas against hand calculations.
+* Each reference was checked against the publisher's or an official listing.
+* *[Add what you checked or changed yourself.]*

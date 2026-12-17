@@ -1,7 +1,7 @@
 [project]
-name = "student-project"
+name = "athey-wager-replication"
 version = "0.1.0"
-description = "Replication of Lindo et al. (2010) - Academic Probation RDD Analysis"
+description = "Replication of Athey and Wager (2019) - Estimating Treatment Effects with Causal Forests"
 requires-python = ">=3.11"
 
 [tool.ruff]
